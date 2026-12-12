@@ -1,0 +1,24 @@
+# ZYROMC FamGateway backend — Cloudflare Worker
+# Deploy:  npx wrangler deploy
+# Docs:    https://developers.cloudflare.com/workers/wrangler/
+
+name = "zyromc-pay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Order store: map order_id -> { item, qty, ign } so the webhook knows what to deliver.
+# Create it once, then paste the real id below:
+#   npx wrangler kv namespace create ORDERS
+# [[kv_namespaces]]
+# binding = "ORDERS"
+# id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+UPSTREAM = "https://famgateway.in"
+
+# Secrets are NOT kept in this file. Set them once:
+#   npx wrangler secret put FAM_API_KEY       # the fam_... key
+#   npx wrangler secret put RELAY_URL         # optional, from ranks/DELIVERY.md
+#   npx wrangler secret put RELAY_SECRET      # optional
+#   npx wrangler secret put DISCORD_WEBHOOK   # optional fallback notification
+#   npx wrangler secret put QUEUE_TOKEN       # needed for pull mode (/pending + /ack)

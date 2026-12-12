@@ -1,0 +1,141 @@
+ZYROMC — RANK LADDER & SERVER SETUP
+====================================
+Five ranks. Gold ⊂ Emerald ⊂ Diamond ⊂ ZYRO ⊂ ZYRO+, so each group only holds its
+own delta and inheritance does the rest. Paste the groups block once, then the
+permissions block once. Nothing here changes anything until you run it.
+
+PRICES (as supplied)          PRICE     TYPE
+  GOLD                        ₹400      permanent
+  EMERALD                     ₹800      permanent
+  DIAMOND                     ₹1,500    permanent   <- highlighted tier
+  ZYRO                        ₹2,000    permanent
+  ZYRO+                       ₹2,500    permanent
+  Coins 100 / 200 / 400 / 800 / 1000  ₹50 / ₹100 / ₹200 / ₹400 / ₹800
+  Party Key                   ₹100      per key, max 10 per order
+
+------------------------------------------------------------------------------
+1. GROUPS + INHERITANCE  (paste in the server console)
+------------------------------------------------------------------------------
+lp creategroup gold
+lp creategroup emerald
+lp creategroup diamond
+lp creategroup zyro
+lp creategroup zyroplus
+
+lp group gold     meta setdescription "ZYROMC rank: Gold"
+lp group emerald  meta setdescription "ZYROMC rank: Emerald"
+lp group diamond  meta setdescription "ZYROMC rank: Diamond"
+lp group zyro     meta setdescription "ZYROMC rank: ZYRO"
+lp group zyroplus meta setdescription "ZYROMC rank: ZYRO+"
+
+lp group emerald  parent add gold
+lp group diamond  parent add emerald
+lp group zyro     parent add diamond
+lp group zyroplus parent add zyro
+
+# a track, so /lp user <name> promote zyro works when someone upgrades
+lp createtrack zyro
+lp track zyro append gold
+lp track zyro append emerald
+lp track zyro append diamond
+lp track zyro append zyro
+lp track zyro append zyroplus
+
+# display preference: highest group wins the prefix
+lp group gold     setweight 10
+lp group emerald  setweight 20
+lp group diamond  setweight 30
+lp group zyro     setweight 40
+lp group zyroplus setweight 50
+
+------------------------------------------------------------------------------
+2. ESSENTIALSX PERMISSIONS  (only the delta per rank)
+------------------------------------------------------------------------------
+# --- GOLD ---
+lp group gold permission set essentials.workbench    true
+lp group gold permission set essentials.grindstone   true
+lp group gold permission set essentials.recipe       true
+
+# --- EMERALD (inherits all of the above) ---
+lp group emerald permission set essentials.hat          true
+lp group emerald permission set essentials.condense     true
+lp group emerald permission set essentials.anvil        true
+lp group emerald permission set essentials.smithingtable true
+lp group emerald permission set essentials.stonecutter  true
+lp group emerald permission set essentials.loom         true
+lp group emerald permission set essentials.near         true
+lp group emerald permission set essentials.kittycannon  true
+lp group emerald permission set essentials.enderchest   true
+
+# --- DIAMOND ---
+lp group diamond permission set essentials.nick       true
+lp group diamond permission set essentials.nick.color true
+lp group diamond permission set essentials.pweather   true
+lp group diamond permission set essentials.ptime      true
+lp group diamond permission set essentials.ext        true
+lp group diamond permission set essentials.tphere     true
+lp group diamond permission set essentials.beezooka   true
+
+# --- ZYRO ---
+lp group zyro permission set essentials.invsee     true
+lp group zyro permission set essentials.heal       true
+lp group zyro permission set essentials.repair     true
+lp group zyro permission set essentials.setwarp    true
+
+# --- ZYRO+ ---
+lp group zyroplus permission set essentials.fly    true
+
+# NOT SOLD, deliberately:
+#   essentials.stop       (kills the server — one typo from an outage)
+#   essentials.broadcast  (free spam for whoever pays the most)
+#   essentials.gamemode / essentials.give / essentials.god
+
+------------------------------------------------------------------------------
+3. CLAIM + AUCTION LIMITS  (plugin dependent — this is the shape, not the syntax)
+------------------------------------------------------------------------------
+Claims plugin (GriefPrevention or Lands):
+  GriefPrevention keeps per-group claim limits in config.yml under Claims.
+  Lands has native rank tracks: /lands admin ... per group.
+  Either way the numbers you sell are:
+      gold     →  4 claims,  30,000 blocks
+      emerald  →  6 claims,  60,000 blocks
+      diamond  → 12 claims, 150,000 blocks
+      zyro     → 16 claims, 300,000 blocks
+      zyroplus → 20 claims, 600,000 blocks
+
+Auction-house slots (AuctionHouse / zAuctionHouse):
+      gold 5 · emerald 10 · diamond 15 · zyro 20 · zyroplus 30
+  Both plugins expose per-group slot limits as permissions or config maps —
+  check /lp verbose or the plugin's permission list on your build, the node
+  names differ between forks.
+
+Homes (EssentialsX):
+      gold 2 · emerald 4 · diamond 8 · zyro 12 · zyroplus 20
+  essentials.sethome.multiple.<name> → grant the matching tier per group.
+
+------------------------------------------------------------------------------
+4. WHAT THE STORE RUNS ON DELIVERY
+------------------------------------------------------------------------------
+  Gold      lp user <IGN> parent add gold
+  Emerald   lp user <IGN> parent add emerald
+  Diamond   lp user <IGN> parent add diamond
+  ZYRO      lp user <IGN> parent add zyro
+  ZYRO+     lp user <IGN> parent add zyroplus
+
+  Coins     eco give <IGN> <amount>          (EssentialsX economy)
+            — if your coins are PlayerPoints instead: points give <IGN> <amount>
+
+  Party Key crate key give <IGN> party <qty> (ExcellentCrates syntax)
+            — CrazyCrates: crate key give <IGN> party <qty>
+            — check the crate NAME in /crates; "party" is a placeholder
+
+------------------------------------------------------------------------------
+5. TEST IT BEFORE YOU SELL IT
+------------------------------------------------------------------------------
+  lp user YourName parent add gold
+  lp user YourName parent remove gold
+  eco give YourName 100
+  crate key give YourName party 1
+
+If all four work, the store's delivery is only a matter of who types them.
+Run /lp verbose on while you test, see section DELIVERY.md.

@@ -1,0 +1,17 @@
+name: ZYRODelivery
+main: in.zyromc.delivery.ZyroDelivery
+version: 1.0.0
+api-version: 1.16
+author: ZYROMC
+description: Pulls paid orders from the ZYROMC worker and delivers them in-game automatically.
+website: https://zyromc.pages.dev
+commands:
+  zyrodelivery:
+    description: Delivery status, manual check, reload, undo
+    usage: /zyrodelivery [status|check|reload|undo <order_id>]
+    aliases: [zd]
+    permission: zyrodelivery.admin
+permissions:
+  zyrodelivery.admin:
+    description: Use /zyrodelivery
+    default: op

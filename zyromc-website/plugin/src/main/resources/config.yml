@@ -1,0 +1,27 @@
+# ============================================================
+#  ZYRODelivery — turns paid orders into in-game commands
+# ============================================================
+
+# Your Cloudflare Worker, no trailing slash.
+# Example: https://zyromc-pay.abc123.workers.dev
+worker-url: "https://zyromc-pay.YOUR-SUBDOMAIN.workers.dev"
+
+# Must be identical to the QUEUE_TOKEN secret in the Worker:
+#   npx wrangler secret put QUEUE_TOKEN
+# Treat it like a password: anyone with it can read your pending orders.
+queue-token: ""
+
+# How often to ask for paid orders. 3-10 is sane; 5 means a buyer waits ~5 seconds.
+poll-seconds: 5
+
+# true  = only run commands matching the catalogue (ranks, eco give, crate keys).
+#         Anything else is logged and skipped, never executed.
+# false = run whatever the Worker sends. Not recommended.
+strict-whitelist: true
+
+# Optional: post one line to a Discord webhook channel when something is delivered.
+# Leave empty to disable.
+discord-webhook: ""
+
+# Log every poll, even when nothing is pending.
+verbose: false

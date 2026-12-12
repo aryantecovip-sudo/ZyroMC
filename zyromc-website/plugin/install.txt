@@ -1,0 +1,13 @@
+ZYRODelivery 1.0.0 — quickest path
+
+1. Put ZYRODelivery-1.0.0.jar in  plugins/
+2. Restart the server (a config.yml appears in plugins/ZYRODelivery/)
+3. Worker side, once:
+      npx wrangler secret put QUEUE_TOKEN        # long random string
+      npx wrangler deploy
+4. plugins/ZYRODelivery/config.yml:
+      worker-url:   "https://zyromc-pay.YOUR-SUBDOMAIN.workers.dev"
+      queue-token:  "same string as step 3"
+5. /zyrodelivery reload      then   /zyrodelivery     (should say "no errors since boot")
+6. Buy the cheapest item yourself and watch the console for:
+      [ZYRODelivery] delivered fg_XXXXXXXX -> eco give YourName 100

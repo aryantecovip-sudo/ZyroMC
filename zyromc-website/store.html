@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Store — ZYROMC</title>
+<meta name="description" content="ZYROMC ranks, coins and crate keys. Five permanent ranks, delivered automatically. Card or UPI." />
+<meta name="theme-color" content="#ffffff" />
+<meta name="zyromc-build" content="v7 · 2026-12-01" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M16 5 27 11v10L16 27 5 21V11L16 5z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#ffffff; --line:#e6ebf3; --line2:#d6dfec;
+    --text:#0f1729; --muted:#64748b; --dim:#94a3b8;
+    --blue:#2563eb; --blue-d:#1d4ed8; --sky:#0ea5e9; --navy:#0b1b33;
+    --green:#16a34a; --soft:#eff4ff; --soft-2:#f8faff;
+    --r-sm:10px; --r:14px; --r-lg:18px;
+    --sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+    --sh-md:0 10px 28px -14px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.05);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;
+    font-family:"Inter","Reddit Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  h1,h2,h3,h4{letter-spacing:-.02em;line-height:1.2}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+  ::selection{background:#dbeafe;color:var(--blue-d)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+  /* ---------------- header ---------------- */
+  .hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px) saturate(150%);border-bottom:1px solid var(--line)}
+  .hd-in{display:flex;align-items:center;gap:26px;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+  .cube{width:38px;height:38px;border-radius:10px;flex:0 0 38px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#3b82f6,#1e40af);box-shadow:0 6px 16px -6px rgba(37,99,235,.65)}
+  .wm b{display:block;font-size:15.5px;font-weight:800;letter-spacing:.01em;line-height:1.15}
+  .wm i{display:block;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--muted);
+    font-style:normal;text-transform:uppercase;margin-top:2px}
+  .nav{display:flex;gap:4px;margin:0 auto}
+  .nav a{position:relative;display:flex;align-items:center;gap:8px;height:72px;padding:0 13px;
+    font-size:14px;font-weight:600;color:var(--muted);transition:color .18s}
+  .nav a:hover{color:var(--text)}
+  .nav a svg{opacity:.75}
+  .nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:2px;border-radius:2px 2px 0 0;
+    background:var(--blue);transform:scaleX(0);transition:transform .22s var(--ease)}
+  .nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+  .nav a[aria-current]{color:var(--blue)}
+  .nav a[aria-current] svg{opacity:1}
+
+  /* ---------------- buttons ---------------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;
+    border-radius:10px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;
+    border:1px solid transparent;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;
+    box-shadow:0 6px 16px -8px rgba(37,99,235,.8)}
+  .btn-primary:hover{background:linear-gradient(135deg,#1d4ed8,#1e40af);box-shadow:0 10px 22px -10px rgba(37,99,235,.9)}
+  .btn-ghost{background:#fff;border-color:var(--line2);color:var(--text);box-shadow:var(--sh)}
+  .btn-ghost:hover{background:var(--soft-2);border-color:#c3d0e4}
+  .btn-sm{height:38px;padding:0 14px;font-size:13.5px}
+  .btn-block{width:100%}
+  .btn-white{background:#fff;color:var(--navy)}
+  .btn-white:hover{background:#eef4ff}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+  .hero-art{position:absolute;top:0;right:0;bottom:0;width:72%;
+    background:#dbeafe url(HERO) center right/cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 12%,#000 34%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 12%,#000 34%)}
+  .hero-art::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 12%,rgba(255,255,255,.35) 34%,rgba(255,255,255,0) 60%)}
+  .hero-in{position:relative;z-index:1;padding-top:54px;padding-bottom:58px;min-height:440px;
+    display:flex;align-items:center}
+  .hero-copy{max-width:610px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#e9fbef;border:1px solid #c9f0d8;
+    color:#15803d;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+  .hero h1{font-size:clamp(38px,4.8vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.03;
+    margin-top:18px;color:#0b1524}
+  .hero h1 .blue{color:var(--blue)}
+  .hero .lead{font-size:17px;color:#475569;max-width:47ch;margin-top:16px;line-height:1.6}
+  .ipbar{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line2);
+    border-radius:12px;padding:7px;padding-left:14px;box-shadow:var(--sh-md);margin-top:26px}
+  .ipbar .grass{width:26px;height:26px;flex:0 0 26px}
+  .ipbar code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16.5px;
+    font-weight:700;color:#0f1729;letter-spacing:-.01em}
+  .ipbar .btn{height:40px;margin-left:6px}
+  .herostats{display:flex;align-items:center;gap:16px;margin-top:16px;font-size:13.5px;
+    font-weight:600;color:var(--muted)}
+  .herostats .hs{display:flex;align-items:center;gap:7px}
+  .herostats b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}
+  .herostats .sep{width:1px;height:15px;background:var(--line2)}
+
+  /* ---------------- section shells ---------------- */
+  .sec{padding:44px 0}
+  .sec-tight{padding:34px 0}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .sec-head h2{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
+  .sec-head h2 svg{color:var(--blue)}
+  .sec-head a{font-size:13.5px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
+  .sec-head a:hover{color:var(--blue-d)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+
+  /* ---------------- mode cards ---------------- */
+  .modes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .mode{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r);padding:13px;box-shadow:var(--sh);
+    transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+  .mode:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:var(--line2)}
+  .mode .ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--soft);color:var(--blue)}
+  .mode b{display:block;font-size:13.5px;font-weight:750;line-height:1.25}
+  .mode i{display:block;font-size:11.5px;color:var(--muted);font-style:normal;margin-top:2px}
+  .mode .chev{margin-left:auto;color:#c3cddd;flex:0 0 auto}
+
+  /* ---------------- three-card row ---------------- */
+  .g3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;
+    border-bottom:1px solid var(--line)}
+  .card-h h3{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800}
+  .card-h h3 svg{color:var(--blue)}
+  .card-h a{font-size:12.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+  .card-h a:hover{color:var(--blue-d)}
+
+  .pl{display:grid;grid-template-columns:22px 34px 1fr auto;align-items:center;gap:10px;
+    padding:11px 18px;border-bottom:1px solid #f1f4f9}
+  .pl:last-child{border-bottom:0}
+  .pl .rk{font-size:13px;font-weight:700;color:var(--dim);text-align:right}
+  .pl .av{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;
+    font-size:11px;font-weight:800}
+  .pl .nm{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pl .hr{font-size:12.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+
+  .ni{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid #f1f4f9}
+  .ni:last-child{border-bottom:0}
+  .ni .thumb{width:98px;height:64px;flex:0 0 98px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+  .ni .chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:#e8f1ff;color:#1d4ed8}
+  .ni .chip.event{background:#e9fbef;color:#15803d}
+  .ni h4{font-size:13.5px;font-weight:750;margin-top:5px;line-height:1.3}
+  .ni p{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .ni time{display:block;font-size:11.5px;color:var(--dim);margin-top:5px}
+
+  .dcard{position:relative;border:1px solid #14294a;border-radius:var(--r);overflow:hidden;
+    min-height:100%;color:#fff;box-shadow:var(--sh);isolation:isolate;
+    background:var(--navy) url(DC) center/cover no-repeat}
+  .dcard::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(170deg,rgba(11,27,51,.55),rgba(11,27,51,.9))}
+  .dcard-in{padding:20px;display:flex;flex-direction:column;gap:10px;height:100%}
+  .dcard h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800}
+  .dcard p{font-size:13px;color:#b9c6da;line-height:1.55}
+  .dcard .btn{margin-top:auto;align-self:flex-start}
+  .dcard .meta{display:flex;align-items:center;gap:7px;font-size:12px;color:#8fa3bf;font-weight:600}
+  .dcard .meta .dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
+
+  /* ---------------- store ---------------- */
+  .teaser{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+  .tcard{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r);padding:16px;box-shadow:var(--sh);transition:transform .2s var(--ease),
+    box-shadow .2s,border-color .2s}
+  .tcard:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:#bfd3f8}
+  .tcard-hot{border-color:#bfd3f8;box-shadow:0 12px 30px -18px rgba(37,99,235,.5)}
+  .tname{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800}
+  .tflag{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    background:#e8f1ff;color:#1d4ed8;padding:2px 6px;border-radius:5px}
+  .tprice{font-size:23px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .tmeta{font-size:11.5px;color:var(--muted);line-height:1.4}
+  .teasenote{text-align:center;font-size:13.5px;color:var(--muted);margin-top:16px}
+  .teasenote a{color:var(--blue);font-weight:700}
+  @media(max-width:900px){.teaser{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.teaser{grid-template-columns:1fr 1fr}}
+  .sechead{margin-bottom:18px}
+  .sechead .kicker{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+  .sechead h2{font-size:25px;font-weight:800;letter-spacing:-.03em}
+  .sechead p{font-size:14.5px;color:var(--muted);margin-top:7px;max-width:64ch;line-height:1.55}
+  .ptag{align-self:flex-start}
+  .subhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+  .subhead h3{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .subhead span{font-size:13px;color:var(--muted)}
+  .plans{display:grid;gap:16px;margin-top:14px;align-items:stretch}
+  .plans-5{grid-template-columns:repeat(5,1fr)}
+  .plans-6{grid-template-columns:repeat(6,1fr)}
+  .qty{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+  .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:#fff;
+    font-size:15px;font-weight:700;color:var(--text);cursor:pointer;display:grid;place-items:center;
+    font-family:inherit;transition:.15s}
+  .qty button:hover{background:var(--soft);border-color:#bfd3f8}
+  .qty button:disabled{opacity:.4;cursor:not-allowed}
+  .qty .qv{min-width:20px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+  .qty em{font-style:normal;font-size:11.5px;color:var(--dim);font-weight:600;margin-left:2px;white-space:nowrap}
+  .ptag-empty{background:none;color:transparent}
+  .ptag.coins{background:#eef7ff;color:#0369a1}
+  .ptag.crate{background:#f3edff;color:#6d28d9}
+  .plan{padding:16px}
+  .plan h3{font-size:15px}
+  .plan .price{font-size:26px}
+  .plist li{font-size:12.5px}
+  .plans-6 .plist li{font-size:11.5px}
+  .plans-6 .price{font-size:24px}
+  .plans-6 .price span{font-size:11px}
+  .plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r);padding:20px;box-shadow:var(--sh);
+    transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+  .plan:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+  .plan.featured{border-color:#bfd3f8;box-shadow:0 12px 32px -18px rgba(37,99,235,.55)}
+  .plan.chosen{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+  .ptag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;background:var(--soft);color:var(--blue-d);margin-bottom:12px}
+  .ptag.grey{background:#f1f5f9;color:#64748b}
+  .ptag.red{background:#e8f1ff;color:#1d4ed8}
+  .ptag.violet{background:#f1ecfe;color:#6d28d9}
+  .ptag.gold{background:#fef4e3;color:#b45309}
+  .ptag.blue{background:#e8f1ff;color:#1d4ed8}
+  .plan h3{font-size:16px;font-weight:800}
+  .plan .price{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:6px;
+    font-variant-numeric:tabular-nums}
+  .plan .price span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:2px}
+  .plist{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+  .plist li{position:relative;padding-left:22px;font-size:13px;color:#475569;line-height:1.45}
+  .plist li::before{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:50%;
+    background:#e8f1ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat}
+
+  .checkout{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--sh);overflow:hidden}
+  .ckhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:20px 24px;border-bottom:1px solid var(--line);background:var(--soft-2)}
+  .ckhead h2{font-size:18px;font-weight:800}
+  .ckhead p{font-size:13.5px;color:var(--muted);margin-top:3px}
+  .ckbadge{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;background:#eef2f7;color:var(--muted)}
+  .ckbadge.on{background:#e8f1ff;color:var(--blue-d)}
+  .ckgrid{display:grid;grid-template-columns:1.35fr .9fr;gap:26px;padding:24px}
+  .field{display:block;margin-bottom:14px}
+  .field>span{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+  .field em{font-style:normal;color:var(--dim);font-weight:500}
+  .field input,.field textarea{width:100%;height:46px;padding:0 14px;border-radius:10px;
+    border:1px solid var(--line2);background:#fff;font-family:inherit;font-size:14.5px;color:var(--text)}
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .warn{align-items:center;gap:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;
+    border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:600;margin:-6px 0 14px}
+  .paytabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:6px 0 14px}
+  @media(max-width:640px){.paytabs{grid-template-columns:1fr}}
+  .paytab{text-align:left;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;
+    font-family:inherit;font-size:13.5px;font-weight:700;color:var(--text);cursor:pointer;
+    transition:border-color .18s,background .18s,box-shadow .18s}
+  .paytab small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .paytab.on{border-color:#bfd3f8;background:var(--soft);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+  .pane[hidden]{display:none}
+  .rzcard{background:var(--soft-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .rzbrand{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:#1d4ed8;background:#e8f1ff;padding:4px 9px;border-radius:6px}
+  .paylogos{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .paylogos span{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);
+    border:1px solid var(--line2);background:#fff;border-radius:5px;padding:3px 7px}
+  .ckupi{display:flex;gap:16px;flex-wrap:wrap;background:var(--soft-2);border:1px solid var(--line);
+    border-radius:12px;padding:16px}
+  .qrbox{width:150px;height:150px;flex:0 0 150px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;display:grid;place-items:center;overflow:hidden}
+  .qrbox img{width:100%;height:100%;object-fit:contain}
+  .qrfallback{font-size:11px;color:var(--dim);text-align:center;padding:8px}
+  .cklbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .upiline{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .upiline code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:700;
+    background:#fff;border:1px solid var(--line2);border-radius:8px;padding:7px 11px;overflow:hidden;
+    text-overflow:ellipsis}
+  .upiline button{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text);cursor:pointer}
+  .upiline button:hover{background:var(--soft)}
+  .ckside{position:sticky;top:92px;align-self:start}
+  .cksum{background:var(--soft-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .sumrow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line2);
+    font-size:13px;color:var(--muted)}
+  .sumrow b{color:var(--text);font-weight:700;text-align:right}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+  .total .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .total .amt{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .emi{margin-top:9px;padding:9px 11px;border:1px solid #dbe6ff;background:#f4f8ff;border-radius:9px;
+    display:flex;flex-direction:column;gap:2px}
+  .emi b{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2563eb}
+  .emi span{font-size:12px;line-height:1.55;color:var(--muted)}
+  .ckpromise{margin-top:12px;background:#f0fdf4;border:1px solid #c9f0d8;border-radius:10px;padding:11px 13px}
+  .ckpromise b{display:block;font-size:12.5px;font-weight:800;color:#15803d}
+  .ckpromise span{display:block;font-size:12px;color:#3f7a56;margin-top:2px}
+  .note{display:flex;gap:9px;background:#fffbeb;border:1px solid #fde9bd;border-radius:10px;
+    padding:11px 13px;font-size:12.5px;color:#8a5a06;line-height:1.5}
+  .note.info{background:var(--soft);border-color:#cfe0fb;color:#1e3a8a}
+  .note.info a{color:var(--blue-d);font-weight:700;text-decoration:underline}
+  .note b{font-weight:800}
+  html.is-live .setup-note{display:none !important}
+
+  /* ---------------- team ---------------- */
+  .team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+  .member{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 14px;
+    text-align:center;box-shadow:var(--sh)}
+  .member .av{width:46px;height:46px;border-radius:12px;margin:0 auto 10px;display:grid;place-items:center;
+    color:#fff;font-size:14px;font-weight:800}
+  .member .role{display:block;font-size:11px;font-weight:800;letter-spacing:.03em;line-height:1.35;min-height:15px}
+  .member b{display:block;font-size:14px;font-weight:750;margin-top:3px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------------- faq ---------------- */
+  .faq{max-width:820px;margin:20px auto 0;display:flex;flex-direction:column;gap:10px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+  .faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:14.5px;font-weight:700;
+    display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:18px;font-weight:600;color:var(--dim);line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 18px 16px;font-size:13.5px;color:#475569;line-height:1.65}
+
+  /* ---------------- join band ---------------- */
+  .join{background:radial-gradient(700px 340px at 85% 0%,rgba(37,99,235,.28),transparent 65%),var(--navy);
+    border-radius:var(--r-lg);padding:34px;color:#fff;display:flex;align-items:center;
+    justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .join h2{font-size:26px;font-weight:800;letter-spacing:-.03em}
+  .join p{color:#a9bcd4;font-size:14.5px;margin-top:7px;max-width:46ch}
+  .join .ipbar{margin-top:18px;box-shadow:none}
+  .join .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+  /* ---------------- footer ---------------- */
+  footer{background:#fff;border-top:1px solid var(--line);margin-top:44px;padding:26px 0}
+  .f-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .f-links{display:flex;gap:22px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .f-links a:hover{color:var(--text)}
+  .f-social{display:flex;gap:10px}
+  .f-social a{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);display:grid;
+    place-items:center;color:var(--muted);background:#fff}
+  .f-social a:hover{color:var(--blue);border-color:#bfd3f8;background:var(--soft)}
+  .f-legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+  .built{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+
+  /* ---------------- toast ---------------- */
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:200;
+    background:#0f1729;color:#fff;border-radius:11px;padding:11px 16px;font-size:13.5px;font-weight:600;
+    display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;
+    box-shadow:0 18px 40px -12px rgba(15,23,41,.5);transition:opacity .25s,transform .25s}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------------- responsive ---------------- */
+  @media(max-width:1080px){
+    .modes{grid-template-columns:repeat(3,1fr)}
+    .g3{grid-template-columns:1fr 1fr}
+    .dcard{grid-column:span 2}
+  }
+  @media(max-width:900px){
+    .hd-in{height:auto;flex-wrap:wrap;padding-top:10px;row-gap:0}
+    .hd-in>.btn{margin-left:auto}
+    .hd .nav,.nav{display:flex;order:9;width:100%;height:auto;margin:0;gap:2px;
+      justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;
+      -webkit-overflow-scrolling:touch;border-top:1px solid var(--line);scrollbar-width:none}
+    .hd .nav::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none}
+    .hd .nav a,.nav a{height:46px;padding:0 12px;font-size:13.5px;white-space:nowrap;flex:0 0 auto}
+    .hd .nav a::after,.nav a::after{left:12px;right:12px;bottom:-1px}
+    .hero-art{width:100%;opacity:1;-webkit-mask-image:none;mask-image:none}
+    .hero-art::after{background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.9) 55%,#fff 100%)}
+    .hero-in{min-height:0;padding-top:40px;padding-bottom:44px}
+    .ckgrid{grid-template-columns:1fr}
+    .ckside{position:static}
+    .plans-5{grid-template-columns:repeat(3,1fr)}
+    .plans-6{grid-template-columns:repeat(3,1fr)}
+    .team{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:520px){
+    .hd .nav a svg,.nav a svg{display:none}
+    .hd .nav a,.nav a{padding:0 12px;font-size:13.5px}
+    .hd .nav a::after,.nav a::after{left:12px;right:12px}
+    .hd .logo .wm i{display:none}
+  }
+  @media(max-width:680px){
+    .modes{grid-template-columns:1fr 1fr}
+    .g3{grid-template-columns:1fr}
+    .dcard{grid-column:auto;min-height:240px}
+    .plans-5,.plans-6{grid-template-columns:1fr 1fr}
+    .team{grid-template-columns:1fr 1fr}
+    .modes{grid-template-columns:1fr}
+    .plans-5,.plans-6{grid-template-columns:1fr}
+    .ipbar{display:flex;width:100%;flex-wrap:wrap}
+    .ipbar code{font-size:14px}
+    .hero h1{font-size:34px}
+    .join{padding:24px}
+  }
+
+  /* ---------------- store page band ---------------- */
+  .storehero{background:
+      radial-gradient(760px 360px at 88% -20%,rgba(37,99,235,.13),transparent 66%),
+      linear-gradient(180deg,#eef6ff,#f8fbff 70%,var(--bg));
+    border-bottom:1px solid var(--line);padding:44px 0 40px}
+  .storehero .crumb{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--muted);margin-bottom:14px}
+  .storehero .crumb a:hover{color:var(--blue)}
+  .storehero h1{font-size:clamp(32px,3.6vw,44px);font-weight:800;letter-spacing:-.035em}
+  .storehero p{font-size:16.5px;color:#475569;max-width:62ch;margin-top:12px;line-height:1.6}
+  .trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .trust span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#334155;
+    box-shadow:var(--sh)}
+  .trust svg{color:#16a34a;flex:0 0 auto}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;
+    box-shadow:var(--sh)}
+  .step b{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:800}
+  .step b i{width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--blue);
+    display:grid;place-items:center;font-size:12px;font-weight:800;font-style:normal;flex:0 0 24px}
+  .step p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://zyromc.pages.dev/store.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Store — ZYROMC" />
+<meta property="og:description" content="ZYROMC ranks, coins and crate keys. Five permanent ranks, delivered automatically. Card or UPI." />
+<meta property="og:url" content="https://zyromc.pages.dev/store.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<style data-fixes>[hidden]{display:none !important}</style>
+</head>
+<body>
+<header class="hd" id="head">
+  <div class="hd-in">
+    <a class="logo" href="index.html">
+      <span class="cube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 2.6v18.8M3.6 7 12 11.6 20.4 7" stroke="#fff" stroke-width="1.5" opacity=".85"/></svg></span>
+      <span class="wm"><b data-name>ZYROMC</b><i>Survival SMP</i></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>Home</a>
+      <a href="store.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Store</a>
+      <a href="stats.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/></svg>Stats</a>
+      <a href="vote.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></svg>Vote</a>
+      <a href="legal.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Rules</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html#join">Play Now
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<section class="storehero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      <span>Store</span></div>
+    <h1>Support the server</h1>
+    <p>Five permanent ranks plus coins and crate keys. Every rupee keeps the server online —
+      nobody takes a profit. Card and UPI both work; nothing here is a subscription.</p>
+    <div class="trust">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Card &amp; FamGateway orders deliver automatically</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Not delivered in 24h? Full refund</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        Ranks never expire</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:26px">
+    
+  <div class="wrap">
+    <div id="plans-ranks-wrap"><div class="subhead"><h3>Ranks</h3><span>Permanent &mdash; bought once, yours for good.</span></div><div class="plans plans-5" id="plans-ranks"></div></div><div id="plans-coins-wrap"><div class="subhead"><h3>Coins &amp; keys</h3><span>Consumables &mdash; delivered to your account.</span></div><div class="plans plans-6" id="plans-coins"></div></div>
+
+    <div class="checkout" id="checkout">
+      <div class="ckhead">
+        <div>
+          <h2>Checkout</h2>
+          <p id="ck-sub">Pick a tier above and the amount fills in here.</p>
+        </div>
+        <span class="ckbadge" id="ck-badge">Nothing selected</span>
+      </div>
+
+      <div class="ckgrid">
+        <div>
+          <label class="field">
+            <span>Your Minecraft username</span>
+            <input type="text" id="ign" placeholder="e.g. aryantecovip" autocomplete="off"
+                   spellcheck="false" maxlength="20" aria-describedby="ignwarn" />
+          </label>
+          <div id="ignwarn" class="warn" style="display:none">
+            <span>3–16 characters: letters, numbers, underscore only. No spaces.</span>
+          </div>
+          <label class="field">
+            <span>Discord tag <em>(optional, faster delivery)</em></span>
+            <input type="text" id="dc" placeholder="e.g. aryantecovip" autocomplete="off" spellcheck="false" />
+          </label>
+
+          <div class="paytabs" role="tablist" aria-label="Payment method">
+            <button class="paytab on" role="tab" data-method="razorpay" aria-selected="true" type="button">
+              <span>Card / UPI · Razorpay<small>Instant · 2% fee</small></span>
+            </button>
+            <button class="paytab" role="tab" data-method="upi" aria-selected="false" type="button">
+              <span>UPI direct<small>Zero fee · manual check</small></span>
+            </button>
+            <button class="paytab" role="tab" data-method="fam" aria-selected="false" type="button">
+              <span>UPI · FamGateway<small>Auto-confirmed · zero fee</small></span>
+            </button>
+          </div>
+
+          <div class="pane" data-pane="razorpay">
+            <div class="rzcard">
+              <div class="rzbrand">Secured by Razorpay</div>
+              <p style="font-size:13.5px;color:#4a5a86;margin-top:8px">Card details go straight to
+                Razorpay — they never touch this site.</p>
+              <a class="btn btn-primary btn-block" id="rzbtn" style="margin-top:14px;display:none"
+                 href="#" target="_blank" rel="noopener">Pay <span id="rzamt">₹0</span> securely</a>
+              <button class="btn btn-ghost btn-block btn-sm" id="rzToUpi" style="margin-top:8px" type="button">
+                Or pay by direct UPI instead →</button>
+              <div class="paylogos"><span>VISA</span><span>MASTERCARD</span><span>RUPAY</span><span>UPI</span><span>NETBANKING</span></div>
+              <div class="note setup-note" id="rzsetup" style="margin-top:12px;display:none">
+                <span><b>Direct UPI is instant and fee-free.</b> Tap “Or pay by direct UPI instead”
+                  below, scan the code, and your rank is delivered automatically once the payment confirms.
+                  <!-- OWNER SETUP: create one Razorpay Payment Link per item, then paste the URLs
+                       into CONFIG.razorpayLinks at the bottom of this file. Keep this class
+                       "setup-note" — it is shown to you locally and hidden once the site is live. -->
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="fam" hidden>
+            <div class="rzcard">
+              <div class="rzbrand">FamGateway &middot; UPI</div>
+              <p style="font-size:13.5px;color:#4a5a86;margin-top:8px">Pays straight to our UPI id
+                through FamGateway. The payment is checked automatically, so there is no screenshot to
+                send and no waiting on a manual review.</p>
+              <a class="btn btn-primary btn-block" id="fambtn" style="margin-top:14px;display:none"
+                 href="#" target="_blank" rel="noopener">Pay <span id="famtxt">&rupee;0</span> with UPI</a>
+              <div class="note" style="margin-top:12px">
+                <span id="famnote-txt">Pick a product above to see the FamGateway option.</span>
+                <span id="famnote-api" hidden>Tap &ldquo;Get my UPI QR&rdquo; &mdash; the payment is checked automatically.</span>
+              </div>
+              <button class="btn btn-ghost btn-block btn-sm" id="famcreate" type="button"
+                      style="margin-top:10px;display:none">Get my UPI QR</button>
+              <div id="famlive" hidden style="margin-top:14px">
+                <div class="ckupi" style="padding:0;border:0;background:none">
+                  <div class="qrbox"><img id="famqr" alt="FamGateway UPI QR code" /></div>
+                  <div style="flex:1;min-width:180px">
+                    <div class="cklbl">Amount to pay</div>
+                    <div style="font-size:22px;font-weight:800;letter-spacing:-.02em" id="famamt">&rupee;0</div>
+                    <a class="btn btn-primary btn-sm" id="famopen" href="#" target="_blank"
+                       rel="noopener" style="margin-top:10px">Open UPI app</a>
+                    <div class="hint" id="famstate" style="margin-top:10px">Waiting for the payment to land&hellip;</div>
+                  </div>
+                </div>
+              </div>
+              <div class="paylogos"><span>UPI</span><span>GPAY</span><span>PHONEPE</span><span>PAYTM</span><span>BHIM</span></div>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="upi" hidden>
+            <div class="ckupi">
+              <div class="qrbox">
+                <img id="qr" alt="UPI payment QR code" />
+                <div class="qrfallback" id="qrfall" style="display:none">QR needs a live connection.<br />Use the UPI ID.</div>
+              </div>
+              <div style="flex:1;min-width:190px">
+                <div class="cklbl">Paying to</div>
+                <div class="upiline"><code id="upiid">aaryanchavan@fam</code>
+                  <button type="button" id="copyupi">Copy</button></div>
+                <div style="font-size:13px;color:var(--muted);margin-top:9px">
+                  Account name: <b style="color:var(--text)" id="payeename">Aaryan Chavan</b></div>
+                <a class="btn btn-primary btn-block" id="upibtn" style="margin-top:12px" href="#">Open UPI app</a>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-ghost btn-block btn-sm" id="copyorder" style="margin-top:16px">Copy order details</button>
+        </div>
+
+        <aside class="ckside">
+          <div class="cksum">
+            <div class="cklbl">Order summary</div>
+            <div class="sumrow"><span>Item</span><b id="s-item">—</b></div>
+            <div class="sumrow"><span>Type</span><b id="s-type">—</b></div>
+            <div class="sumrow"><span>Username</span><b id="s-ign">—</b></div>
+            <div class="sumrow"><span>Method</span><b id="s-method">Razorpay</b></div>
+            <div class="total"><span class="lbl">Total</span><span class="amt" id="s-total">₹0</span></div>
+            <div class="emi" id="emi-row" hidden>
+              <b>Or pay monthly</b>
+              <span id="emi-txt"></span>
+            </div>
+          </div>
+          <div class="note info" style="margin-top:12px">
+            <span id="afterpay-txt"><b>After paying:</b> send your reference and username in
+              <a href="#" data-discord style="color:#3348b8;font-weight:700">Discord</a>. Delivered automatically, usually under a minute.</span>
+          </div>
+          <div class="ckpromise">
+            <b>Refund promise</b>
+            <span>Not delivered in 24h? Full refund, no questions.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:14px;color:var(--dim);margin-top:22px">
+      Ranks sell convenience and cosmetics &mdash; never gear, loot or combat power. <a href="legal.html#terms" style="color:var(--primary);font-weight:700">Read the full terms</a>
+    </p>
+  </div>
+
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0"><h2>How delivery works</h2></div>
+    <div class="steps">
+      <div class="step"><b><i>1</i> Pick a rank</b>
+        <p>Choose the tier above and type your exact Minecraft username. Java or Bedrock, same name.</p></div>
+      <div class="step"><b><i>2</i> Pay</b>
+        <p>Razorpay for card, UPI or netbanking, or send the amount straight to our UPI id — no fee that way.</p></div>
+      <div class="step"><b><i>3</i> Get it in-game</b>
+        <p>We run the command on your account. Coins, keys and ranks land automatically — usually within a minute.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <a class="logo" href="index.html">
+        <span class="cube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 2.6v18.8M3.6 7 12 11.6 20.4 7" stroke="#fff" stroke-width="1.5" opacity=".85"/></svg></span>
+        <span class="wm"><b data-name>ZYROMC</b><i>Survival SMP</i></span>
+      </a>
+      <span class="built">Built with
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#ef4444" aria-hidden="true"><path d="M12 21s-8-4.6-8-10a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.4-8 10-8 10z"/></svg>
+        for the Minecraft community.</span>
+      <div class="f-links">
+        <a href="legal.html#terms">Terms</a>
+        <a href="legal.html#privacy">Privacy</a>
+        <a href="legal.html#refunds">Refunds</a>
+        <a href="legal.html#contact">Contact</a>
+      </div>
+      <div class="f-social">
+        <a data-discord href="#" aria-label="Discord">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19 19 0 0 0 15.6 3l-.5 1.2a17 17 0 0 0-5.2 0L9.4 3a19 19 0 0 0-4.7 1.4C1.6 9 1 13.4 1.3 17.7a19 19 0 0 0 5.8 2.9q.7-1 1.3-2.2-.7-.3-1.4-.7l.3-.2a13.6 13.6 0 0 0 11.4 0l.3.2-1.4.7q.6 1.2 1.3 2.2a19 19 0 0 0 5.8-2.9c.4-4.9-.6-9.3-2.9-13.3zM8.7 15.2q-1.6-.1-1.7-1.9c-.1-1.8.7-1.9 1.7-1.9s1.7.8 1.7 1.9-.7 1.9-1.7 1.9zm6.6 0q-1.6-.1-1.7-1.9c-.1-1.8.7-1.9 1.7-1.9s1.7.8 1.7 1.9-.7 1.9-1.7 1.9z"/></svg>
+        </a>
+        <a href="mailto:zyromc.support@gmail.com" aria-label="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-legal">
+      <span>© 2026 <span data-name>ZYROMC</span>. All rights reserved. Not affiliated with Mojang AB or Microsoft.</span>
+      <span><code data-ip style="font-family:ui-monospace,monospace">play.zyromc.online</code></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span class="msg">Copied</span>
+</div>
+
+<script src="pay.js"></script>
+
+<script>
+(function(){
+  /* ================= CONFIG ================= */
+  var CONFIG = {
+    name: 'ZYROMC',
+    ip: 'play.zyromc.online',
+    discord: 'https://discord.gg/WUYAax4s8P',
+    upi: 'aaryanchavan@fam',
+    payee: 'Aaryan Chavan',
+    emiMin: 1500,
+    razorpayLinks: { gold:'', emerald:'', diamond:'', zyro:'', zyroplus:'',
+                     coins100:'', coins200:'', coins400:'', coins800:'', coins1000:'',
+                     partykey:'' },
+    famLinks: { gold:'', emerald:'', diamond:'', zyro:'', zyroplus:'',
+                coins100:'', coins200:'', coins400:'', coins800:'', coins1000:'',
+                partykey:'' },
+    famApi: ''
+  };
+  /* pay.js (exported from dashboard.html) wins over the built-in config */
+  (function(){
+    var P = window.ZYRO_PAY; if(!P) return;
+    if(P.upi) CONFIG.upi = P.upi;
+    if(P.payee) CONFIG.payee = P.payee;
+    if(P.emiMin) CONFIG.emiMin = P.emiMin;
+    if(P.famApi) CONFIG.famApi = P.famApi;
+    var k;
+    if(P.razorpayLinks) for(k in P.razorpayLinks){ if(P.razorpayLinks[k]) CONFIG.razorpayLinks[k] = P.razorpayLinks[k]; }
+    if(P.famLinks) for(k in P.famLinks){ if(P.famLinks[k]) CONFIG.famLinks[k] = P.famLinks[k]; }
+    CONFIG.methods = P.methods || [];
+  })();
+  window.ZYRO_CONFIG = CONFIG;
+
+  var DEFAULT_ITEMS = [
+    /* ---------------- ranks ---------------- */
+    { key:'gold', name:'Gold', price:400, unit:'permanent', type:'Permanent rank',
+      tag:'Entry', tagClass:'grey', featured:false, cat:'rank',
+      command:'lp user <IGN> parent add gold',
+      perks:['5 auction slots · 2 homes','4 claims · 30k blocks','/workbench /grindstone'] },
+    { key:'emerald', name:'Emerald', price:800, unit:'permanent', type:'Permanent rank',
+      tag:'', tagClass:'', featured:false, cat:'rank',
+      command:'lp user <IGN> parent add emerald',
+      perks:['10 auction slots · 4 homes','6 claims · 60k blocks','/anvil /loom /hat','/near /condense'] },
+    { key:'diamond', name:'Diamond', price:1500, unit:'permanent', type:'Permanent rank',
+      tag:'Most popular', tagClass:'violet', featured:true, cat:'rank',
+      command:'lp user <IGN> parent add diamond',
+      perks:['15 auction slots · 8 homes','12 claims · 150k blocks','/nick /pweather /ptime','/tphere /beezooka'] },
+    { key:'zyro', name:'ZYRO', price:2000, unit:'permanent', type:'Permanent rank',
+      tag:'Elite', tagClass:'blue', featured:false, cat:'rank',
+      command:'lp user <IGN> parent add zyro',
+      perks:['20 auction slots · 12 homes','16 claims · 300k blocks','/invsee /heal /fix','Chat colour codes'] },
+    { key:'zyroplus', name:'ZYRO+', price:2500, unit:'permanent', type:'Permanent rank',
+      tag:'Top tier', tagClass:'gold', featured:false, cat:'rank',
+      command:'lp user <IGN> parent add zyroplus',
+      perks:['30 auction slots · 20 homes','20 claims · 600k blocks','RGB nick · HEX chat','/fly inside spawn'] },
+
+    /* ---------------- coins ---------------- */
+    { key:'coins100', name:'100 Coins', price:50, unit:'pack', type:'Consumable',
+      tag:'Coins', tagClass:'coins', featured:false, cat:'coins',
+      command:'eco give <IGN> 100',
+      perks:['100 server coins','Spend in /shop or the auction house','Stacks with any rank'] },
+    { key:'coins200', name:'200 Coins', price:100, unit:'pack', type:'Consumable',
+      tag:'Coins', tagClass:'coins', featured:false, cat:'coins',
+      command:'eco give <IGN> 200', perks:['200 server coins','Delivered instantly'] },
+    { key:'coins400', name:'400 Coins', price:200, unit:'pack', type:'Consumable',
+      tag:'Coins', tagClass:'coins', featured:false, cat:'coins',
+      command:'eco give <IGN> 400', perks:['400 server coins','Delivered instantly'] },
+    { key:'coins800', name:'800 Coins', price:400, unit:'pack', type:'Consumable',
+      tag:'Coins', tagClass:'coins', featured:false, cat:'coins',
+      command:'eco give <IGN> 800', perks:['800 server coins','Best coins-per-rupee'] },
+    { key:'coins1000', name:'1000 Coins', price:800, unit:'pack', type:'Consumable',
+      tag:'Coins', tagClass:'coins', featured:false, cat:'coins',
+      command:'eco give <IGN> 1000', perks:['1000 server coins','Delivered instantly'] },
+
+    /* ---------------- keys ---------------- */
+    { key:'partykey', name:'Party Key', price:100, unit:'each', type:'Consumable',
+      tag:'Crate', tagClass:'crate', featured:false, cat:'crate', max:10,
+      command:'crate key give <IGN> party <QTY>',
+      perks:['Opens one Party Crate','Up to 10 per order','Tradeable in-server'] }
+  ];
+
+  var ITEMS = (window.STORE_ITEMS && window.STORE_ITEMS.length) ? window.STORE_ITEMS : DEFAULT_ITEMS;
+  var PRODUCTS = {};
+  ITEMS.forEach(function(it){
+    PRODUCTS[it.key] = { name:it.name, price:+it.price, type:it.type || it.unit || 'One-time',
+                         perks:it.perks || [], max:it.max || 1, unit:it.unit || 'one-time',
+                         cat:it.cat || 'rank' };
+  });
+
+  var IGN_RE = /^[A-Za-z0-9_.]{3,20}$/;
+  var $  = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var state = { item:null, ign:'', method:'razorpay', qty:1 };
+
+  function maxQty(key){
+    var p = PRODUCTS[key];
+    return (p && p.max > 0) ? p.max : 1;
+  }
+  function activeQty(){
+    return Math.min(Math.max(state.qty || 1, 1), maxQty(state.item));
+  }
+  function activeTotal(){
+    var p = PRODUCTS[state.item];
+    return p ? p.price * activeQty() : 0;
+  }
+
+  /* ---------- toast + copy ---------- */
+  var toastEl = document.getElementById('toast'), tid;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.querySelector('.msg').textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(tid);
+    tid = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+  function copyText(txt, label){
+    var done = function(){ toast(label || 'Copied'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('Copy failed — select manually'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------- config into the page ---------- */
+  $$('[data-name]').forEach(function(e){ e.textContent = CONFIG.name; });
+  $$('[data-ip]').forEach(function(e){ e.textContent = CONFIG.ip; });
+  $$('[data-discord]').forEach(function(e){ e.href = CONFIG.discord; });
+  $$('[data-copy-ip]').forEach(function(b){
+    b.addEventListener('click', function(){ copyText(CONFIG.ip, 'Server IP copied'); });
+  });
+
+  /* ---------- header shadow ---------- */
+  var head = document.getElementById('head');
+  addEventListener('scroll', function(){
+    head.classList.toggle('scrolled', scrollY > 6);
+  }, {passive:true});
+
+  /* ---------- live player count ---------- */
+  function paintCount(n){
+    var t = document.getElementById('liveText');
+    var h = document.getElementById('heroLive');
+    var c = document.getElementById('ctaCount');
+    if(t){ t.textContent = n === 1 ? '1 player online' : n + ' players online'; }
+    if(h){ h.textContent = (n === 0 || n) ? n : '—'; }
+    if(c){ c.textContent = n || '—'; }
+  }
+  function paintPill(online){
+    var p = document.querySelector('.hero-copy .pill');
+    if(!p) return;
+    p.innerHTML = '<i class="dot"' + (online ? '' :
+      ' style="background:#e05252;box-shadow:0 0 0 3px rgba(224,82,82,.16)"') + '></i> ' +
+      (online ? 'Server Online' : 'Server Offline');
+  }
+  fetch('https://api.mcsrvstat.us/3/' + CONFIG.ip)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.online && d.players){ paintCount(d.players.online || 0); paintPill(true); }
+      else {
+        paintPill(false);
+        var t = document.getElementById('liveText');
+        if(t) t.textContent = 'Offline';
+        var c = document.getElementById('ctaCount');
+        if(c) c.textContent = '0';
+      }
+    })
+    .catch(function(){ /* preview / no network — leave defaults */ });
+
+  /* ---------- render store ---------- */
+  function planCard(it){
+    var btnClass = it.featured ? 'btn-primary' : 'btn-ghost';
+    var tagClass = it.tagClass ? (' ' + it.tagClass) : '';
+    var step = (it.max && it.max > 1)
+      ? '<div class="qty">' +
+          '<button type="button" data-q="-1" aria-label="One fewer">\u2212</button>' +
+          '<span class="qv">1</span>' +
+          '<button type="button" data-q="1" aria-label="One more">+</button>' +
+          '<em>Max ' + it.max + '</em>' +
+        '</div>'
+      : '';
+    return '<article class="plan' + (it.featured ? ' featured' : '') + '" data-key="' + it.key + '">' +
+      '<span class="ptag' + tagClass + '"' + (it.tag ? '' : ' style="visibility:hidden" aria-hidden="true"') + '>' +
+        (it.tag || ' ') + '</span>' +
+      '<h3>' + it.name + '</h3>' +
+      '<div class="price">\u20b9' + it.price + '<span>/' + (it.unit || 'one-time') + '</span></div>' +
+      '<ul class="plist">' + (it.perks || []).map(function(p){ return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+      step +
+      '<button class="btn ' + btnClass + ' btn-block btn-sm" data-buy="' + it.key + '">Choose</button>' +
+    '</article>';
+  }
+  function renderPlans(){
+    var groups = { rank:'plans-ranks', coins:'plans-coins', crate:'plans-coins' };
+    Object.keys(groups).forEach(function(){});
+    var boxes = { 'plans-ranks': [], 'plans-coins': [] };
+    ITEMS.forEach(function(it){
+      var box = groups[it.cat] || 'plans-ranks';
+      boxes[box].push(planCard(it));
+    });
+    Object.keys(boxes).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.innerHTML = boxes[id].join('');
+      var wrap = document.getElementById(id + '-wrap');
+      if(wrap) wrap.style.display = boxes[id].length ? '' : 'none';
+    });
+  }
+
+  function upiLink(){
+    var pr = PRODUCTS[state.item];
+    var q = activeQty();
+    var note = (CONFIG.name + ' ' + (pr ? pr.name : 'Order') + (q > 1 ? ' x' + q : '') +
+                (state.ign ? ' ' + state.ign : '')).slice(0,48);
+    return 'upi://pay?pa=' + encodeURIComponent(CONFIG.upi)
+         + '&pn=' + encodeURIComponent(CONFIG.payee)
+         + '&am=' + (pr ? pr.price * q : 0) + '&cu=INR&tn=' + encodeURIComponent(note);
+  }
+
+  function paintEmi(total){
+    var row = document.getElementById('emi-row'), txt = document.getElementById('emi-txt');
+    if(!row || !txt) return;
+    var min = CONFIG.emiMin || 1500;
+    if(!total || total < min){ row.hidden = true; return; }
+    var m3 = Math.ceil(total / 3), m6 = Math.ceil(total / 6);
+    row.hidden = false;
+    txt.textContent = '3 × ₹' + m3 + '/mo or 6 × ₹' + m6 +
+      '/mo with a credit or debit card at the Razorpay step. Issued by your bank, interest applies; ' +
+      'orders from ₹' + min + ' up.';
+  }
+
+  function render(){
+    if(!document.getElementById('checkout')) return;
+    var pr = PRODUCTS[state.item];
+    $('#s-item').textContent   = pr ? pr.name : '—';
+    $('#s-type').textContent   = pr ? pr.type : '—';
+    $('#s-ign').textContent    = state.ign || '—';
+    $('#s-method').textContent = state.method === 'razorpay' ? 'Razorpay'
+      : (state.method === 'fam' ? 'FamGateway · UPI' : 'UPI · manual');
+    $('#s-total').textContent  = pr ? '₹' + activeTotal() : '₹0';
+    paintEmi(pr ? activeTotal() : 0);
+
+    var badge = $('#ck-badge');
+    badge.textContent = pr ? pr.name + ' · ₹' + activeTotal() : 'Nothing selected';
+    badge.classList.toggle('on', !!pr);
+    $('#ck-sub').textContent = pr
+      ? pr.name + (activeQty() > 1 ? ' × ' + activeQty() : '') + ' · ₹' + activeTotal() +
+        ' — enter your Minecraft username to continue.'
+      : 'Pick a rank, coins or a key above and the amount fills in here.';
+
+    $$('.plan').forEach(function(card){
+      var on = card.dataset.key === state.item;
+      card.classList.toggle('chosen', on);
+      var qv = card.querySelector('.qv');
+      if(qv) qv.textContent = on ? activeQty() : 1;
+      var minus = card.querySelector('[data-q="-1"]');
+      var plus  = card.querySelector('[data-q="1"]');
+      if(minus) minus.disabled = !on || activeQty() <= 1;
+      if(plus)  plus.disabled  = on && activeQty() >= maxQty(state.item);
+    });
+
+    var link = state.item ? (CONFIG.razorpayLinks[state.item] || '') : '';
+    if(activeQty() > 1) link = '';   // fixed links can't carry a quantity
+    var btn = $('#rzbtn'), setup = $('#rzsetup');
+    if(pr && link){
+      btn.style.display = 'flex'; btn.href = link; setup.style.display = 'none';
+      $('#rzamt').textContent = '₹' + activeTotal();
+    } else {
+      btn.style.display = 'none'; setup.style.display = 'flex';
+    }
+
+    var flink = state.item ? ((CONFIG.famLinks || {})[state.item] || '') : '';
+    if(activeQty() > 1) flink = '';   // hosted links carry a single fixed amount
+    var fbtn = document.getElementById('fambtn');
+    var fnote = document.getElementById('famnote-txt');
+    var famt = document.getElementById('famtxt');
+    if(fbtn){
+      if(pr && flink){
+        fbtn.style.display = 'flex'; fbtn.href = flink;
+        if(famt) famt.textContent = '₹' + activeTotal();
+        if(fnote) fnote.textContent = 'Confirmed automatically — nothing to send us afterwards.';
+      } else {
+        fbtn.style.display = 'none';
+        if(fnote) fnote.textContent = !pr
+          ? 'Pick a product above to see the FamGateway option.'
+          : (activeQty() > 1
+              ? 'FamGateway links are one amount each — use direct UPI for a quantity order.'
+              : 'No FamGateway link is set for this item yet — use Razorpay or direct UPI.');
+      }
+    }
+
+    var u = upiLink();
+    $('#upibtn').href = u;
+    var qr = $('#qr'), fall = $('#qrfall');
+    if(pr){
+      fall.innerHTML = 'QR needs a live connection.<br />Use the UPI ID beside it.';
+      if(qr.dataset.link !== u){
+        qr.style.display = '';
+        qr.onerror = function(){ qr.style.display='none'; fall.style.display='block'; };
+        qr.onload  = function(){ fall.style.display='none'; qr.style.display=''; };
+        qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=' + encodeURIComponent(u);
+        qr.dataset.link = u;
+      }
+    } else {
+      qr.style.display = 'none'; fall.style.display = 'block';
+      fall.innerHTML = 'Pick a tier to generate your QR.';
+    }
+
+    var ref = state.method === 'razorpay' ? 'payment ID' : '12-digit UTR';
+    $('#afterpay-txt').innerHTML = (state.method === 'razorpay' || state.method === 'fam')
+      ? '<b>Nothing to send.</b> The payment confirms itself and the items land in-game, usually under a minute.'
+      : '<b>After paying:</b> send your 12-digit UTR and username in <a href="#" data-discord style="color:#3348b8;font-weight:700">Discord</a>. UPI is checked by hand, usually within a few hours.';
+    $$('[data-discord]').forEach(function(e){
+      if(!e.getAttribute('href') || e.getAttribute('href') === '#') e.href = CONFIG.discord;
+    });
+  }
+
+  function choose(key, scroll){
+    if(!PRODUCTS[key]) return;
+    if(state.item !== key) state.qty = 1;
+    state.item = key; render();
+    if(scroll){
+      document.getElementById('checkout').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ var i = document.getElementById('ign'); if(i) i.focus({preventScroll:true}); }, 480);
+    }
+  }
+  document.addEventListener('click', function(e){
+    var step = e.target.closest && e.target.closest('[data-q]');
+    if(step){
+      var card = step.closest('.plan');
+      if(card && card.dataset.key !== state.item) choose(card.dataset.key, false);
+      var d = parseInt(step.dataset.q, 10) || 0;
+      state.qty = Math.min(Math.max((state.qty || 1) + d, 1), maxQty(state.item));
+      render();
+      return;
+    }
+    var b = e.target.closest && e.target.closest('[data-buy]');
+    if(b) choose(b.dataset.buy, true);
+  });
+
+  /* ---- FamGateway live orders ---- */
+  var famApi = String(CONFIG.famApi || '').replace(/\/+$/, '');
+  var famTimer = null, famOrder = null;
+
+  var famNoteTxt = document.getElementById('famnote-txt');
+  var famNoteApi = document.getElementById('famnote-api');
+  if(famApi && famNoteTxt && famNoteApi){ famNoteTxt.hidden = true; famNoteApi.hidden = false; }
+
+  function famSay(msg){ var el = document.getElementById('famstate'); if(el) el.textContent = msg; }
+  function famStop(){ if(famTimer){ clearInterval(famTimer); famTimer = null; } }
+
+  function famPoll(){
+    if(!famOrder || !famApi) return;
+    fetch(famApi + '/status?order_id=' + encodeURIComponent(famOrder.order_id))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.status === 'success'){
+          famStop();
+          famSay('Paid \u2713 UTR ' + (d.utr || '\u2014') + ' \u2014 queued for delivery.');
+          toast('Payment received \u2014 thank you!');
+        } else if(d && d.status === 'expired'){
+          famStop();
+          famSay('That QR expired (5 minutes). Tap "Get a new UPI QR" for a fresh one.');
+        }
+      })
+      .catch(function(){});
+  }
+
+  function famCreate(){
+    var btn = document.getElementById('famcreate');
+    if(!famApi || !state.item || !IGN_RE.test(state.ign)) return;
+    if(btn){ btn.disabled = true; btn.textContent = 'Creating the QR\u2026'; }
+    fetch(famApi + '/create', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ item: state.item, qty: activeQty(), ign: state.ign,
+                             dc: (document.getElementById('dc') || {}).value || '' })
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d || !d.order_id) throw new Error((d && d.error) || 'failed');
+        famOrder = d;
+        var box = document.getElementById('famlive');
+        var img = document.getElementById('famqr');
+        var amt = document.getElementById('famamt');
+        var open = document.getElementById('famopen');
+        if(img) img.src = d.qr_url;
+        if(amt) amt.textContent = '\u20b9' + d.payable_amount;
+        if(open) open.href = d.upi_intent || d.checkout_url;
+        if(box) box.hidden = false;
+        famSay('Waiting for the payment to land\u2026 this QR is good for 5 minutes.');
+        famStop(); famTimer = setInterval(famPoll, 3000); famPoll();
+      })
+      .catch(function(){
+        famSay('Could not create the QR just now \u2014 use direct UPI, or try again in a minute.');
+      })
+      .then(function(){
+        if(btn){ btn.disabled = false; btn.textContent = 'Get a new UPI QR'; }
+      });
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#famcreate');
+    if(b){ famCreate(); }
+  });
+
+  function famSync(){
+    var btn = document.getElementById('famcreate');
+    if(!btn) return;
+    var pr = PRODUCTS[state.item];
+    btn.style.display = (famApi && pr) ? 'block' : 'none';
+    btn.textContent = 'Get my UPI QR' + (pr ? ' \u00b7 \u20b9' + activeTotal() : '');
+    btn.disabled = !(pr && state.ign && IGN_RE.test(state.ign));
+  }
+  setInterval(famSync, 400);
+
+  /* ---- extra payment methods (from pay.js) ---- */
+  (function(){
+    var methods = CONFIG.methods || [];
+    if(!methods.length) return;
+    var tabs = document.querySelector('.paytabs');
+    var upiPane = document.querySelector('.pane[data-pane="upi"]');
+    if(!tabs || !upiPane) return;
+
+    methods.forEach(function(m, i){
+      var key = 'extra' + i;
+      var b = document.createElement('button');
+      b.className = 'paytab'; b.type = 'button'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', 'false'); b.dataset.method = key;
+      b.innerHTML = '<span>' + (m.label || 'Pay') + '<small>' + (m.sub || '') + '</small></span>';
+      tabs.appendChild(b);
+
+      var body;
+      if(m.kind === 'upi'){
+        body = '<div class="cklbl">Paying to</div>' +
+               '<div class="upiline"><code>' + (m.target || '') + '</code></div>' +
+               '<div class="hint" style="margin-top:10px">' + (m.note || '') + '</div>';
+      } else if(m.kind === 'note'){
+        body = '<p style="font-size:13.5px;color:#4a5a86;margin-top:8px">' + (m.note || '') + '</p>';
+      } else {
+        body = '<p style="font-size:13.5px;color:#4a5a86;margin-top:8px">' + (m.note || '') + '</p>' +
+               '<a class="btn btn-primary btn-block" data-mlink="' + i + '" style="margin-top:12px" ' +
+               'href="#" target="_blank" rel="noopener">Pay</a>';
+      }
+      var pane = document.createElement('div');
+      pane.className = 'pane'; pane.dataset.pane = key; pane.hidden = true;
+      pane.innerHTML = '<div class="rzcard"><div class="rzbrand">' + (m.label || 'Pay') + '</div>' +
+                       body + '</div>';
+      upiPane.parentNode.insertBefore(pane, upiPane.nextSibling);
+    });
+
+    setInterval(function(){
+      var pr = PRODUCTS[state.item];
+      methods.forEach(function(m, i){
+        var a = document.querySelector('[data-mlink="' + i + '"]');
+        if(!a) return;
+        if(!pr){ a.style.display = 'none'; return; }
+        var total = activeTotal();
+        a.textContent = 'Pay \u20b9' + total;
+        a.href = String(m.target || '').replace(/\{amount\}/g, total);
+        a.style.display = (m.target ? 'block' : 'none');
+      });
+    }, 400);
+  })();
+
+  /* ---- 17. never leave a dead end ------------------------------------- */
+  var _renderBase = render;
+  function rzConfigured(){
+    var L = CONFIG.razorpayLinks || {};
+    return Object.keys(L).some(function(k){ return !!L[k]; });
+  }
+  function rzFallbackUpdate(){
+    var pane = document.querySelector('[data-pane="razorpay"]');
+    if(!pane) return;
+    var card = pane.querySelector('.rzcard') || pane;
+    var box = document.getElementById('rzfallback');
+    if(!box){
+      box = document.createElement('div');
+      box.id = 'rzfallback';
+      box.style.cssText = 'display:none;margin-top:12px;padding:14px 16px;border:1px solid #dbe4f5;' +
+        'border-radius:12px;background:#f6f9ff;text-align:left';
+      var logos = card.querySelector('.paylogos');
+      if(logos) card.insertBefore(box, logos); else card.appendChild(box);
+    }
+    var pr = PRODUCTS[state.item];
+    var link = pr ? ((CONFIG.razorpayLinks || {})[state.item] || '') : '';
+    var show = !!pr && !link;
+    box.style.display = show ? 'block' : 'none';
+    var ghost = document.getElementById('rzToUpi');   // fallback already carries this action
+    if(ghost) ghost.style.display = show ? 'none' : '';
+    if(!show) return;
+    var total = activeTotal();
+    box.innerHTML = '<b style="display:block;font-size:13.5px;color:#16233d">Card payments open shortly.</b>' +
+      '<span style="display:block;font-size:13px;color:#4a5a86;line-height:1.55;margin:6px 0 10px">' +
+      'Pay ₹' + total + ' by UPI instead — instant, zero fee, delivered automatically.</span>' +
+      '<button type="button" class="btn btn-primary btn-block btn-sm" id="rzfallback-btn">' +
+      'Pay ₹' + total + ' by UPI →</button>';
+    var fb = document.getElementById('rzfallback-btn');
+    if(fb) fb.addEventListener('click', function(){
+      var t = document.querySelector('.paytab[data-method="upi"]');
+      if(t) t.click();
+    });
+  }
+  render = function(){ _renderBase(); rzFallbackUpdate(); };
+
+  /* the whole plan card is clickable, not just its button */
+  document.addEventListener('click', function(e){
+    var card = e.target && e.target.closest ? e.target.closest('.plan') : null;
+    if(!card) return;
+    if(e.target.closest('[data-buy]') || e.target.closest('[data-q]')) return;
+    var b = card.querySelector('[data-buy]');
+    if(b) b.click();
+  });
+
+  /* with no card link configured, land the buyer on a method that works.
+     deferred: the tab listeners are attached a few lines below this block */
+  setTimeout(function(){
+    if(rzConfigured()) return;
+    var fam = document.querySelector('.paytab[data-method="fam"]');
+    var FL = CONFIG.famLinks || {};
+    var famReady = !!(CONFIG.famApi || Object.keys(FL).some(function(k){ return !!FL[k]; }));
+    var t = document.querySelector('.paytab[data-method="' + ((famReady && fam) ? 'fam' : 'upi') + '"]');
+    if(t && !t.classList.contains('on')) t.click();
+  }, 0);
+  rzFallbackUpdate();
+
+  $$('.paytab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      state.method = tab.dataset.method;
+      $$('.paytab').forEach(function(t){
+        var on = t === tab;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      $$('.pane').forEach(function(p){ p.hidden = p.dataset.pane !== state.method; });
+      render();
+    });
+  });
+
+  var ign = document.getElementById('ign'), warn = document.getElementById('ignwarn');
+  if(ign) ign.addEventListener('input', function(){
+    var v = ign.value.trim();
+    state.ign = v;
+    var bad = v.length > 0 && !IGN_RE.test(v);
+    warn.style.display = bad ? 'flex' : 'none';
+    ign.style.borderColor = bad ? '#e05252' : '';
+    render();
+  });
+
+  var cu = document.getElementById('copyupi');
+  if(cu) cu.addEventListener('click', function(){ copyText(CONFIG.upi, 'UPI ID copied'); });
+
+  var co = document.getElementById('copyorder');
+  if(co) co.addEventListener('click', function(){
+    var pr = PRODUCTS[state.item];
+    if(!pr){ toast('Pick a tier first'); return; }
+    if(!state.ign){ toast('Add your Minecraft username first'); return; }
+    var ref = state.method === 'razorpay' ? 'Payment ID' : 'UTR';
+    var txt = '--- ' + CONFIG.name + ' order ---\n' +
+      'Item:     ' + pr.name + (activeQty() > 1 ? ' x' + activeQty() : '') + '\n' +
+      'Amount:   Rs.' + activeTotal() + '\nUsername: ' + state.ign + '\n' +
+      'Discord:  ' + ((document.getElementById('dc')||{}).value || '(not set)') + '\n' +
+      'Paid via: ' + (state.method === 'razorpay' ? 'Razorpay' : 'UPI to ' + CONFIG.upi) + '\n' +
+      ref + ':  (paste it here)\n----------------------------';
+    copyText(txt, 'Order details copied');
+  });
+
+  function gate(e){
+    if(!state.item){ e.preventDefault(); toast('Pick a tier first'); return; }
+    if(!state.ign || !IGN_RE.test(state.ign)){
+      e.preventDefault(); toast('Add a valid Minecraft username first');
+      if(ign) ign.focus();
+    }
+  }
+  var ub = document.getElementById('upibtn'); if(ub) ub.addEventListener('click', gate);
+  var rb = document.getElementById('rzbtn');   if(rb) rb.addEventListener('click', gate);
+  var su = document.getElementById('rzToUpi');
+  if(su) su.addEventListener('click', function(){
+    var t = document.querySelector('.paytab[data-method="upi"]'); if(t) t.click();
+  });
+
+  var upiEl = document.getElementById('upiid');
+  var payeeEl = document.getElementById('payeename');
+  if(upiEl) upiEl.textContent = CONFIG.upi;
+  if(payeeEl) payeeEl.textContent = CONFIG.payee;
+  if(document.getElementById('checkout')){ renderPlans(); render(); }
+})();
+</script>
+
+<script>
+(function(){
+  var h = location.hostname;
+  var local = location.protocol === 'file:' ||
+              h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || h === '[::1]';
+  if(!local) document.documentElement.classList.add('is-live');
+})();
+</script>
+</body>
+</html>
